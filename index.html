@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaMart | Modern E-Commerce</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Overlay (Dark background for modals) -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Login / Signup Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-close" onclick="closeModals()"><i class="fas fa-times"></i></div>
+        <div class="modal-content">
+            <h2 class="modal-title">Welcome to NovaMart</h2>
+            <p class="modal-subtitle">Log in to your account</p>
+            <form class="form" id="loginForm">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Login</button>
+            </form>
+            <p class="modal-footer">Don't have an account? <a href="#" onclick="alert('Signup logic would go here!')">Sign up</a></p>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Cart (<span id="cartCount">0</span>)</h2>
+            <div class="cart-close" onclick="toggleCart()"><i class="fas fa-times"></i></div>
+        </div>
+        <div class="cart-items" id="cartItemsContainer">
+            <!-- Cart items will be rendered here dynamically -->
+            <div class="empty-cart-message">Your cart is currently empty.</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="total-price" id="cartTotalPrice">$0.00</span>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="openCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-close" onclick="closeModals()"><i class="fas fa-times"></i></div>
+        <div class="modal-content checkout-content">
+            <h2 class="modal-title">Checkout</h2>
+            <p class="modal-subtitle">Complete your purchase</p>
+            <form class="form" id="checkoutForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Shipping Address</label>
+                    <input type="text" required placeholder="123 Street Name, City">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" required>
+                </div>
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select required>
+                        <option value="card">Credit / Debit Card</option>
+                        <option value="paypal">PayPal</option>
+                        <option value="cod">Cash on Delivery</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="#">Nova<span>Mart</span></a>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search for products, brands, and more...">
+                <button type="button" class="search-btn"><i class="fas fa-search"></i></button>
+                <div class="search-results" id="searchResults"></div>
+            </div>
+
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#categories">Categories</a>
+                <a href="#flash-sale">Deals</a>
+                <a href="#featured">Featured</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="action-icon" title="Wishlist">
+                    <i class="far fa-heart"></i>
+                    <span class="badge" id="wishlistCount">0</span>
+                </div>
+                <div class="action-icon" title="Cart" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="badge" id="headerCartCount">0</span>
+                </div>
+                <div class="action-icon" title="Account" onclick="openLogin()">
+                    <i class="far fa-user"></i>
+                </div>
+                <!-- Mobile Menu Toggle -->
+                <div class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Nav -->
+        <div class="mobile-nav" id="mobileNav">
+            <a href="#home" onclick="toggleMobileMenu()">Home</a>
+            <a href="#categories" onclick="toggleMobileMenu()">Categories</a>
+            <a href="#flash-sale" onclick="toggleMobileMenu()">Deals</a>
+            <a href="#featured" onclick="toggleMobileMenu()">Featured</a>
+        </div>
+    </header>
+
+    <!-- Hero / Slider Section -->
+    <section class="hero" id="home">
+        <div class="slider" id="heroSlider">
+            <!-- Slide 1 -->
+            <div class="slide active" style="background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);">
+                <div class="container slide-content">
+                    <div class="slide-text">
+                        <span class="badge-tag">New Collection</span>
+                        <h1>Modern Tech & Gadgets</h1>
+                        <p>Discover the latest smart home devices, audio gear, and wearables with premium quality and design.</p>
+                        <a href="#featured" class="btn btn-primary">Shop Now</a>
+                    </div>
+                    <div class="slide-image">
+                        <!-- Placeholder image using unsplash source -->
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" alt="Headphones">
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="slide" style="background: linear-gradient(to right, #e0c3fc 0%, #8ec5fc 100%);">
+                <div class="container slide-content">
+                    <div class="slide-text">
+                        <span class="badge-tag" style="background: rgba(255,255,255,0.2); color:#fff;">Trending</span>
+                        <h1 style="color: #fff;">Minimalist Fashion</h1>
+                        <p style="color: #f0f0f0;">Elevate your everyday style with our premium, eco-friendly apparel collection.</p>
+                        <a href="#featured" class="btn btn-light">Explore Selection</a>
+                    </div>
+                    <div class="slide-image">
+                        <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=600&q=80" alt="Fashion">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slider-controls">
+            <div class="slider-dot active" onclick="goToSlide(0)"></div>
+            <div class="slider-dot" onclick="goToSlide(1)"></div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2>Shop by Category</h2>
+                <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="icon-wrapper"><i class="fas fa-laptop"></i></div>
+                    <h3>Electronics</h3>
+                </div>
+                <div class="category-card">
+                    <div class="icon-wrapper"><i class="fas fa-tshirt"></i></div>
+                    <h3>Fashion</h3>
+                </div>
+                <div class="category-card">
+                    <div class="icon-wrapper"><i class="fas fa-home"></i></div>
+                    <h3>Home & Living</h3>
+                </div>
+                <div class="category-card">
+                    <div class="icon-wrapper"><i class="fas fa-dumbbell"></i></div>
+                    <h3>Sports</h3>
+                </div>
+                <div class="category-card">
+                    <div class="icon-wrapper"><i class="fas fa-book"></i></div>
+                    <h3>Books</h3>
+                </div>
+                <div class="category-card">
+                    <div class="icon-wrapper"><i class="fas fa-gamepad"></i></div>
+                    <h3>Gaming</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flash Sale Section -->
+    <section class="section bg-soft" id="flash-sale">
+        <div class="container">
+            <div class="section-header">
+                <div class="flash-sale-title">
+                    <h2><i class="fas fa-bolt" style="color: #ff9f43;"></i> Flash Sale</h2>
+                    <div class="countdown" id="countdown">
+                        <div class="time-box"><span id="hours">12</span><small>h</small></div>
+                        <div class="time-box"><span id="minutes">45</span><small>m</small></div>
+                        <div class="time-box"><span id="seconds">30</span><small>s</small></div>
+                    </div>
+                </div>
+                <a href="#" class="view-all">See All Deals</a>
+            </div>
+            <div class="product-grid" id="flashSaleContainer">
+                <!-- Products dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="section" id="featured">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Products</h2>
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">All</button>
+                    <button class="filter-tab" data-filter="tech">Tech</button>
+                    <button class="filter-tab" data-filter="fashion">Fashion</button>
+                </div>
+            </div>
+            <div class="product-grid" id="featuredProductsContainer">
+                <!-- Products dynamically inserted here -->
+            </div>
+            <div class="text-center mt-4">
+                <button class="btn btn-outline">Load More Products</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features / Benefits Section -->
+    <section class="section border-top">
+        <div class="container">
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <i class="fas fa-shipping-fast"></i>
+                    <h4>Free Shipping</h4>
+                    <p>On all orders over $50</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-undo"></i>
+                    <h4>30 Days Return</h4>
+                    <p>No questions asked</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Secure Payment</h4>
+                    <p>100% secure checkout</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-headset"></i>
+                    <h4>24/7 Support</h4>
+                    <p>Dedicated support team</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section class="section bg-soft" id="reviews">
+        <div class="container">
+            <div class="section-header text-center block-header">
+                <h2>What Our Customers Say</h2>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="stars">
+                        <i class="fas fa-star text-warning"></i>
+                        <i class="fas fa-star text-warning"></i>
+                        <i class="fas fa-star text-warning"></i>
+                        <i class="fas fa-star text-warning"></i>
+                        <i class="fas fa-star text-warning"></i>
+                    </div>
+                    <p class="review-text">"NovaMart is my go-to shopping destination! The user interface is incredibly clean, and the checkout process is seamless. Got my items in 2 days."</p>
+                    <div class="reviewer">
+                        <div class="avatar">JS</div>
+                        <div>
+                            <h4>John Smith</h4>
+                            <small>Verified Buyer</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">
+                        <i class="fas fa-star text-warning"></i>
+                        <i class="fas fa-star text-warning"></i>
+                        <i class="fas fa-star text-warning"></i>
+                        <i class="fas fa-star text-warning"></i>
+                        <i class="fas fa-star-half-alt text-warning"></i>
+                    </div>
+                    <p class="review-text">"I love the design of this website. It feels very premium, like an international brand. Product quality is also top-notch. Highly recommended!"</p>
+                    <div class="reviewer">
+                        <div class="avatar" style="background:#8ec5fc;">SK</div>
+                        <div>
+                            <h4>Sarah Khan</h4>
+                            <small>Verified Buyer</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">
+                        <i class="fas fa-star text-warning"></i>
+                        <i class="fas fa-star text-warning"></i>
+                        <i class="fas fa-star text-warning"></i>
+                        <i class="fas fa-star text-warning"></i>
+                        <i class="fas fa-star text-warning"></i>
+                    </div>
+                    <p class="review-text">"The flash sales are amazing! Snagged a pair of headphones for 40% off. The live search feature is super fast too. Very modern experience."</p>
+                    <div class="reviewer">
+                        <div class="avatar" style="background:#ff9f43;">MR</div>
+                        <div>
+                            <h4>Mike Ross</h4>
+                            <small>Verified Buyer</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+        <div class="container newsletter-container">
+            <div class="newsletter-content">
+                <h2>Subscribe to our Newsletter</h2>
+                <p>Get the latest updates on new products and upcoming sales.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <div class="logo">
+                        <a href="#">Nova<span>Mart</span></a>
+                    </div>
+                    <p>The premium destination for all your shopping needs. Experience modern retail with us.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="#">Returns & Refunds</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Tech Avenue, NY 10001, USA</p>
+                    <p><i class="fas fa-envelope"></i> support@novamart.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (800) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 NovaMart. All rights reserved.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fab fa-cc-amex"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="main.js"></script>
+</body>
+</html>
